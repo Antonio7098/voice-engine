@@ -1,0 +1,321 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #00d9ff;
+}
+
+h2 {
+  color: #00d9ff;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #0f3460;
+}
+
+.state-display {
+  text-align: center;
+  padding: 30px;
+  background: #0f3460;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.state-value {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #00d9ff;
+  text-transform: capitalize;
+}
+
+.state-value.listening { color: #00ff88; }
+.state-value.speech_detected { color: #ffaa00; }
+.state-value.recording { color: #ff4444; }
+.state-value.processing { color: #ffaa00; }
+.state-value.playing { color: #00ff88; }
+.state-value.barge_in { color: #ff00ff; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary { background: #00d9ff; color: #1a1a2e; }
+.btn-success { background: #00ff88; color: #1a1a2e; }
+.btn-danger { background: #ff4444; color: #fff; }
+.btn-warning { background: #ffaa00; color: #1a1a2e; }
+.btn-secondary { background: #4a5568; color: #fff; }
+
+.btn-mic {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-mic.recording {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+  50% { box-shadow: 0 0 0 20px rgba(255, 68, 68, 0); }
+}
+
+.toggle-group {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #0f3460;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn.active {
+  background: #00d9ff;
+  color: #1a1a2e;
+  border-color: #00d9ff;
+}
+
+.queue-list {
+  background: #0f3460;
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 100px;
+}
+
+.queue-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #16213e;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+}
+
+.queue-item.final {
+  border-left: 3px solid #00ff88;
+}
+
+.queue-item.interrupted {
+  border-left: 3px solid #ff00ff;
+}
+
+.log-list {
+  background: #0f3460;
+  border-radius: 8px;
+  padding: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 0.75rem;
+}
+
+.log-item {
+  padding: 4px 8px;
+  margin-bottom: 2px;
+  border-radius: 4px;
+  background: #16213e;
+}
+
+.log-item.debug { color: #888; }
+.log-item.info { color: #00d9ff; }
+.log-item.warn { color: #ffaa00; }
+.log-item.error { color: #ff4444; }
+
+.input-group {
+  margin-bottom: 10px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  background: #16213e;
+  color: #eee;
+  font-size: 0.9rem;
+}
+
+.input-group textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.status-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge.muted { background: #4a5568; color: #fff; }
+.badge.connected { background: #00ff88; color: #1a1a2e; }
+.badge.disconnected { background: #ff4444; color: #fff; }
+
+.divider {
+  height: 1px;
+  background: #0f3460;
+  margin: 15px 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.section-title span {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #0f3460;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 10px 0;
+  padding-left: 20px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00d9ff;
+}
+
+.timeline-item.error::before { background: #ff4444; }
+.timeline-item.warn::before { background: #ffaa00; }
+
+.mic-viz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 40px;
+  margin: 10px 0;
+}
+
+.mic-bar {
+  width: 8px;
+  background: #00d9ff;
+  border-radius: 4px;
+  transition: height 0.1s;
+}
+
+.mic-bar.active {
+  animation: micDance 0.5s infinite ease-in-out;
+}
+
+@keyframes micDance {
+  0%, 100% { height: 10px; }
+  50% { height: 40px; }
+}

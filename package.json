@@ -1,0 +1,66 @@
+{
+  "name": "voice-engine",
+  "version": "0.1.0",
+  "description": "A flexible voice interaction engine with VAD support, barge-in capabilities, and React integration",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "import": "./dist/hooks/index.mjs",
+      "require": "./dist/hooks/index.js"
+    },
+    "./services": {
+      "types": "./dist/services/index.d.ts",
+      "import": "./dist/services/index.mjs",
+      "require": "./dist/services/index.js"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.module.json",
+    "dev": "tsc -w",
+    "lint": "eslint src --ext .ts",
+    "test": "jest",
+    "test:harness": "npx ts-node --project tsconfig.test-harness.json test/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "voice",
+    "speech",
+    "vad",
+    "voice-activity-detection",
+    "barge-in",
+    "stt",
+    "tts",
+    "audio",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/voice-engine"
+  },
+  "bugs": {
+    "url": "https://github.com/username/voice-engine/issues"
+  },
+  "homepage": "https://github.com/username/voice-engine#readme",
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.0"
+  }
+}
